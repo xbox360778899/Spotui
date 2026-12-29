@@ -57,6 +57,7 @@ import com.music.spotui.di.Palette
 import com.music.spotui.di.SongPlayer
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.theme.AppBackground
+import com.music.spotui.ui.theme.AppPalette
 import com.music.spotui.ui.theme.GridBackground
 import com.music.spotui.ui.viewmodel.PlayerViewModel
 import kotlinx.coroutines.delay
@@ -71,7 +72,7 @@ fun Loader() {
         CircularProgressIndicator(
             modifier = Modifier
                 .size(45.dp),
-            color = Color(0xFF4A4AC4)
+            color = Color(0xFFFA2D48)
         )
     }
 
@@ -151,7 +152,7 @@ fun MiniPlayer(navController: NavHostController) {
         modifier = Modifier
 
             .padding(13.dp, 0.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(darkVibrantColor)
             .padding(8.dp, 0.dp)
             .clipToBounds()
@@ -181,7 +182,7 @@ fun MiniPlayer(navController: NavHostController) {
                     modifier = Modifier
                         .padding(0.dp, 0.dp, 10.dp, 0.dp)
                         .size(42.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                     ,
                     model = songCoverUri,
                     contentScale = ContentScale.Crop,
@@ -194,7 +195,7 @@ fun MiniPlayer(navController: NavHostController) {
                         .widthIn(Dp.Unspecified, 200.dp)
                 ) {
                     Text(text = songTitle, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis )
-                    Text(text = songSinger, color = Color.LightGray, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(text = songSinger, color = Color(0xFF98989F), fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
             }
 
@@ -209,7 +210,7 @@ fun MiniPlayer(navController: NavHostController) {
                 if (isLiked) {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
-                        tint = Color(0xFF1ED760),
+                        tint = AppPalette,
                         modifier = Modifier
                             .size(22.dp)
                             .clickable(
@@ -352,7 +353,7 @@ fun Snackbar(showMessage : String) {
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(Color.White),
         contentAlignment = Alignment.Center
     ){

@@ -397,7 +397,7 @@ fun PlaylistScreen(navController: NavController, playlistId: String, playlistNam
                         GlideImage(
                             modifier = Modifier
                                 .size(48.dp)
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(RoundedCornerShape(10.dp)),
                             model = song.coverUri,
                             failure = placeholder(R.drawable.placeholder),
                             contentScale = ContentScale.Crop,

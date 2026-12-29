@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.music.spotui.ui.components.MiniPlayer
+import com.music.spotui.ui.theme.AppPalette
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -65,7 +66,7 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                         Brush.verticalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                Color.Black
+                                Color(0xF2000000)
                             ),
                             startY = 0f
                         )
@@ -90,7 +91,7 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                             .offset(y = 10.dp)
                             .padding(30.dp, 0.dp)
                             .fillMaxWidth(),
-                        containerColor = Color.Transparent,
+                        containerColor = Color(0xE6111113),
                         windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0)
                     ) {
                         val navStack by navController.currentBackStackEntryAsState()
@@ -108,10 +109,10 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                                 },
                                 label = {
                                     if (currentRoute == item.route) {
-                                        Text(color = Color.White, text = item.label, fontSize = 11.sp)
+                                        Text(color = AppPalette, text = item.label, fontSize = 11.sp)
                                     } else {
                                         Text(
-                                            color = Color.Gray,
+                                            color = Color(0xFF98989F),
                                             text = item.label,
                                             fontSize = 11.sp
                                         )
@@ -129,8 +130,8 @@ fun MainBottomNavigation(navController: NavHostController, bottomBarState: Mutab
                                 alwaysShowLabel = true,
                                 interactionSource = NoRippleInteractionSource(),
                                 colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = Color.White,
-                                    unselectedIconColor = Color.Gray,
+                                    selectedIconColor = AppPalette,
+                                    unselectedIconColor = Color(0xFF98989F),
                                     indicatorColor = Color.Transparent
                                 )
                             )

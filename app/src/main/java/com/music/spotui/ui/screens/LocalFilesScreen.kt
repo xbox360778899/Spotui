@@ -161,7 +161,7 @@ fun LocalFilesScreen(navController: NavController) {
             // Green fades into the background down the whole screen, behind the top bar too.
             modifier = Modifier.background(
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to Color(0xFF1B6B3A), 0.55f to Color(AppBackground.toArgb()),
+                    0f to Color(0xFFFA2D48), 0.55f to Color(AppBackground.toArgb()),
                 ),
             ),
             topBar = {
@@ -261,7 +261,7 @@ private data class LocalArtist(val name: String, val cover: String, val songs: L
 /** "A, B feat. C" groups under its first artist, like Spotify's album artist. */
 private fun albumArtist(singer: String) = singer.substringBefore(",").substringBefore(" feat").trim().ifBlank { "Unknown artist" }
 
-private val Green = Color(0xFF1ED760)
+private val Green = Color(0xFFFA2D48)
 private val LosslessFormats = setOf("FLAC", "WAV", "ALAC", "AIFF", "APE", "WV")
 
 /** FLAC / MP3 / M4A ... from the file's MIME type, else its extension. */
@@ -291,8 +291,8 @@ private fun LocalHero(
     Column(Modifier.fillMaxWidth().padding(20.dp, 8.dp, 20.dp, 12.dp)) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(150.dp).clip(RoundedCornerShape(6.dp))
-                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF1ED760), Color(0xFF0B3D20)))),
+            modifier = Modifier.size(150.dp).clip(RoundedCornerShape(10.dp))
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFFA2D48), Color(0xFF4A0E18)))),
         ) {
             Icon(
                 painter = androidx.compose.ui.res.painterResource(R.drawable.ic_devices),
@@ -300,7 +300,7 @@ private fun LocalHero(
             )
         }
         Text("Local files", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp))
-        Text(summary, color = Color(0xFFB3B3B3), fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+        Text(summary, color = Color(0xFF98989F), fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
             Box {
                 Row(
@@ -345,7 +345,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
         decorationBox = { field ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(Color(0xFF242424)).padding(12.dp, 10.dp),
+                modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0xFF1C1C1E)).padding(12.dp, 10.dp),
             ) {
                 Icon(
                     painter = androidx.compose.ui.res.painterResource(R.drawable.ic_search_big),
@@ -373,7 +373,7 @@ private fun CollectionHeader(
             loading = placeholder(R.drawable.placeholder),
             contentScale = ContentScale.Crop,
             contentDescription = title,
-            modifier = Modifier.size(220.dp).clip(if (round) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(6.dp)),
+            modifier = Modifier.size(220.dp).clip(if (round) androidx.compose.foundation.shape.CircleShape else RoundedCornerShape(10.dp)),
         )
         Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -411,7 +411,7 @@ private fun ShuffleButton(onClick: () -> Unit) {
 private fun TabPill(label: String, selected: Boolean, onClick: () -> Unit) {
     Text(
         label, color = if (selected) Color.Black else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (selected) Green else Color(0xFF2A2A2A))
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (selected) Green else Color(0xFF1C1C1E))
             .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
     )
 }
@@ -426,7 +426,7 @@ private fun AlbumCard(album: LocalAlbum, modifier: Modifier, onClick: () -> Unit
             loading = placeholder(R.drawable.placeholder),
             contentScale = ContentScale.Crop,
             contentDescription = album.name,
-            modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(6.dp)),
+            modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(10.dp)),
         )
         Text(album.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 6.dp))
         Text("${album.artist} · ${album.songs.size}", color = Color.Gray, fontSize = 12.sp, maxLines = 1)
@@ -471,7 +471,7 @@ private fun LocalSongRow(
             modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(20.dp, 8.dp, 8.dp, 8.dp),
         ) {
             GlideImage(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(4.dp)),
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)),
                 model = song.coverUri,
                 failure = placeholder(R.drawable.placeholder),
                 loading = placeholder(R.drawable.placeholder),
@@ -486,10 +486,10 @@ private fun LocalSongRow(
                         val lossless = format in LosslessFormats
                         Text(
                             format,
-                            color = if (lossless) Color.Black else Color(0xFFB3B3B3),
+                            color = if (lossless) Color.Black else Color(0xFF98989F),
                             fontSize = 9.sp, fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(end = 6.dp).clip(RoundedCornerShape(3.dp))
-                                .background(if (lossless) Green else Color(0xFF3A3A3A)).padding(horizontal = 4.dp, vertical = 1.dp),
+                            modifier = Modifier.padding(end = 6.dp).clip(RoundedCornerShape(8.dp))
+                                .background(if (lossless) Green else Color(0xFF2C2C2E)).padding(horizontal = 4.dp, vertical = 1.dp),
                         )
                     }
                     Text(
@@ -554,7 +554,7 @@ private fun ImportButton(
         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (enabled) container else Color(0xFF333333))
+            .background(if (enabled) container else Color(0xFF2C2C2E))
             .clickable(enabled = enabled) { onClick() }
             .padding(vertical = 12.dp),
     )

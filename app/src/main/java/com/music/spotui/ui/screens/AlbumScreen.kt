@@ -298,7 +298,7 @@ fun SumUpAlbumScreen(
                                     .height(60.dp)
                                     .width(32.dp)
                                     .padding(0.dp, 5.dp)
-                                    .clip(RoundedCornerShape(5.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                 ,
                                 model = album[0].coverUri,
                                 failure = placeholder(R.drawable.placeholder),

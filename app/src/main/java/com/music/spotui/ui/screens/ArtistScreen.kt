@@ -74,7 +74,7 @@ import com.music.spotui.ui.theme.AppBackground
 import com.music.spotui.ui.theme.AppPalette
 import com.music.spotui.ui.viewmodel.ArtistViewModel
 
-private val SpotifyGreen = Color(0xFF1ED760)
+private val SpotifyGreen = Color(0xFFFA2D48)
 
 private fun grouped(n: Long): String =
     "%,d".format(n)
@@ -354,7 +354,7 @@ private fun ArtistOverviewContent(
                 Box(modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp, 4.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(Color.White.copy(alpha = 0.06f))
                 ) {
                     Column {
@@ -462,7 +462,7 @@ private fun PopularTrackRow(
             modifier = Modifier
                 .padding(8.dp, 0.dp, 12.dp, 0.dp)
                 .size(48.dp)
-                .clip(RoundedCornerShape(4.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = song.coverUri,
             contentScale = ContentScale.Crop,
             failure = placeholder(R.drawable.placeholder),
@@ -520,7 +520,7 @@ private fun ReleaseCard(album: AlbumsModel, onClick: () -> Unit) {
         GlideImage(
             modifier = Modifier
                 .size(132.dp)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = album.coverUri,
             contentScale = ContentScale.Crop,
             failure = placeholder(R.drawable.placeholder),
@@ -554,7 +554,7 @@ private fun ReleaseRow(album: AlbumsModel, onClick: () -> Unit) {
         GlideImage(
             modifier = Modifier
                 .size(88.dp)
-                .clip(RoundedCornerShape(4.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = album.coverUri,
             contentScale = ContentScale.Crop,
             failure = placeholder(R.drawable.placeholder),
@@ -723,7 +723,7 @@ private fun ReleaseFilterChip(label: String, selected: Boolean, onClick: () -> U
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(if (selected) Color.White else Color(0xFF2A2A2A))
+            .background(if (selected) Color.White else Color(0xFF1C1C1E))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,

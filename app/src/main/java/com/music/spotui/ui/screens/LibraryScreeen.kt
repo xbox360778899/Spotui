@@ -146,7 +146,7 @@ fun LibraryScreen(navController: NavController) {
                 modifier = Modifier
                     .size(34.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF3A3A3A))
+                    .background(Color(0xFF2C2C2E))
                     .clickable { showAccount = true },
                 contentAlignment = Alignment.Center
             ) {
@@ -189,8 +189,8 @@ fun LibraryScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp, 0.dp, 16.dp, 6.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFF252525))
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF1C1C1E))
                     .padding(horizontal = 12.dp),
             ) {
                 Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF888888), modifier = Modifier.size(18.dp))
@@ -291,7 +291,7 @@ fun SumUpLibraryScreen(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(55.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color(0xFF27856A)),
                 ) {
                     Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
@@ -318,7 +318,7 @@ fun SumUpLibraryScreen(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(55.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color(0xFF3B5BA5)),
                 ) {
                     Icon(
@@ -447,7 +447,7 @@ fun LibraryGridScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color(0xFF27856A)),
                 ) {
                     Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
@@ -470,7 +470,7 @@ fun LibraryGridScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(Color(0xFF3B5BA5)),
                 ) {
                     Icon(
@@ -558,11 +558,11 @@ private fun LibrarySkeleton(padding: PaddingValues) {
                     .fillMaxWidth()
                     .padding(20.dp, 6.dp)
             ) {
-                Box(modifier = Modifier.size(55.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFF1E1E1E)))
+                Box(modifier = Modifier.size(55.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF1C1C1E)))
                 Column(modifier = Modifier.padding(start = 12.dp)) {
-                    Box(modifier = Modifier.height(14.dp).width(160.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFF1E1E1E)))
+                    Box(modifier = Modifier.height(14.dp).width(160.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF1C1C1E)))
                     Spacer(modifier = Modifier.height(6.dp))
-                    Box(modifier = Modifier.height(11.dp).width(90.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFF1E1E1E)))
+                    Box(modifier = Modifier.height(11.dp).width(90.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF1C1C1E)))
                 }
             }
         }
@@ -581,7 +581,7 @@ private fun AccountSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Color(0xFF1A1A1A),
+        containerColor = Color(0xFF111113),
     ) {
         Column(modifier = Modifier.navigationBarsPadding()) {
             Row(
@@ -589,7 +589,7 @@ private fun AccountSheet(
                 modifier = Modifier.fillMaxWidth().padding(16.dp, 4.dp, 16.dp, 16.dp)
             ) {
                 Box(
-                    modifier = Modifier.size(56.dp).clip(CircleShape).background(Color(0xFF3A3A3A)),
+                    modifier = Modifier.size(56.dp).clip(CircleShape).background(Color(0xFF2C2C2E)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (account.imageUrl.isNotBlank()) AccountAvatar(account.imageUrl, 56.dp)
@@ -599,17 +599,17 @@ private fun AccountSheet(
                 Column {
                     Text(account.name.ifBlank { "Spotify user" }, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (account.email.isNotBlank()) Text(account.email, color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (account.plan.isNotBlank()) Text("Spotify ${account.plan}", color = Color(0xFF1DB954), fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    if (account.plan.isNotBlank()) Text("Spotify ${account.plan}", color = Color(0xFFFA2D48), fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
             }
-            HorizontalDivider(color = Color(0xFF2A2A2A))
+            HorizontalDivider(color = Color(0xFF1C1C1E))
 
             AccountRow("Account") { onDismiss() }
             AccountRow("Listening history") {
                 onDismiss()
                 navController.navigate(Routes.History.route)
             }
-            HorizontalDivider(color = Color(0xFF2A2A2A))
+            HorizontalDivider(color = Color(0xFF1C1C1E))
             AccountRow("Log out", tint = Color(0xFFE57373)) {
                 SpotifySession.setSpDc(context, "")
                 Api.HomeCache.clear()

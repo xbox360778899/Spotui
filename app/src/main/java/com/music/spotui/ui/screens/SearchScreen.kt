@@ -180,7 +180,7 @@ fun SumUpSearchScreen(
                         )
                         Text(
                             "Clear",
-                            color = Color(0xFFB3B3B3),
+                            color = Color(0xFF98989F),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.clickable(
@@ -324,10 +324,10 @@ private fun SearchLoadingRows() {
             val glow = 0.10f + 0.10f * kotlin.math.sin(phase * kotlin.math.PI.toFloat()).coerceAtLeast(0f)
             val shade = Color.White.copy(alpha = glow)
             Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).background(shade, if (i % 4 == 2) CircleShape else RoundedCornerShape(4.dp)))
+                Box(Modifier.size(48.dp).background(shade, if (i % 4 == 2) CircleShape else RoundedCornerShape(10.dp)))
                 Column(Modifier.padding(start = 12.dp)) {
-                    Box(Modifier.fillMaxWidth(0.4f + (i * 37 % 30) / 100f).height(14.dp).background(shade, RoundedCornerShape(7.dp)))
-                    Box(Modifier.padding(top = 8.dp).fillMaxWidth(0.25f + (i * 23 % 20) / 100f).height(11.dp).background(shade, RoundedCornerShape(6.dp)))
+                    Box(Modifier.fillMaxWidth(0.4f + (i * 37 % 30) / 100f).height(14.dp).background(shade, RoundedCornerShape(10.dp)))
+                    Box(Modifier.padding(top = 8.dp).fillMaxWidth(0.25f + (i * 23 % 20) / 100f).height(11.dp).background(shade, RoundedCornerShape(10.dp)))
                 }
             }
         }
@@ -419,7 +419,7 @@ fun RecentItemRow(
         }
         Icon(
             imageVector = Icons.Default.Close,
-            tint = Color(0xFFB3B3B3),
+            tint = Color(0xFF98989F),
             modifier = Modifier
                 .size(20.dp)
                 .clickable(
@@ -485,7 +485,7 @@ fun SearchSongRow(
                 modifier = Modifier
                     .padding(0.dp, 0.dp, 10.dp, 0.dp)
                     .size(48.dp)
-                    .clip(RoundedCornerShape(6.dp)),
+                    .clip(RoundedCornerShape(10.dp)),
                 model = song.coverUri,
                 contentScale = ContentScale.Crop,
                 failure = placeholder(R.drawable.placeholder),
@@ -545,7 +545,7 @@ fun SearchShowRow(show: com.music.spotui.data.entity.PodcastModel, onClick: () -
             modifier = Modifier
                 .padding(0.dp, 0.dp, 10.dp, 0.dp)
                 .size(48.dp)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = show.coverUri,
             contentScale = ContentScale.Crop,
             failure = placeholder(R.drawable.placeholder),
@@ -610,7 +610,7 @@ fun SearchAlbumRow(album: com.music.spotui.data.entity.AlbumsModel, onClick: () 
             modifier = Modifier
                 .padding(0.dp, 0.dp, 10.dp, 0.dp)
                 .size(48.dp)
-                .clip(RoundedCornerShape(6.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = album.coverUri,
             contentScale = ContentScale.Crop,
             failure = placeholder(R.drawable.placeholder),
@@ -691,7 +691,7 @@ private fun BrowseCategoryTile(
     Box(
         modifier = modifier
             .height(96.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(color)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -708,7 +708,7 @@ private fun BrowseCategoryTile(
                     .size(64.dp)
                     .offset(x = 16.dp, y = 10.dp)
                     .rotate(25f)
-                    .clip(RoundedCornerShape(4.dp)),
+                    .clip(RoundedCornerShape(10.dp)),
             )
         }
         Text(
@@ -749,7 +749,7 @@ fun SearchStickyBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(10.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(12.dp))
             .height(55.dp)
             .background(Color.White)
             .padding(10.dp, 0.dp)

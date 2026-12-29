@@ -122,7 +122,7 @@ private fun CategoryGrid(entries: List<LibraryEntry>, navController: NavControll
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(6.dp)),
+                        .clip(RoundedCornerShape(10.dp)),
                     model = entry.coverUri,
                     contentScale = ContentScale.Crop,
                     failure = placeholder(R.drawable.placeholder),

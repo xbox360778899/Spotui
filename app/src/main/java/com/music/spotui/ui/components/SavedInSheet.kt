@@ -63,7 +63,7 @@ import com.music.spotui.data.preferences.removeLikedSongId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val SpotifyGreen = Color(0xFF1ED760)
+private val SpotifyGreen = Color(0xFFFA2D48)
 
 /**
  * Spotify's "Saved in" sheet: Liked Songs plus every user playlist, each row
@@ -103,7 +103,7 @@ fun SavedInSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Color(0xFF1A1A1A),
+        containerColor = Color(0xFF111113),
     ) {
         Column(modifier = Modifier.navigationBarsPadding().imePadding()) {
             Row(
@@ -135,8 +135,8 @@ fun SavedInSheet(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { createNow() }),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF2A2A2A),
-                        unfocusedContainerColor = Color(0xFF2A2A2A),
+                        focusedContainerColor = Color(0xFF1C1C1E),
+                        unfocusedContainerColor = Color(0xFF1C1C1E),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
                         cursorColor = SpotifyGreen,
@@ -146,7 +146,7 @@ fun SavedInSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(20.dp, 0.dp, 20.dp, 8.dp)
-                        .clip(RoundedCornerShape(8.dp)),
+                        .clip(RoundedCornerShape(12.dp)),
                 )
                 Row(modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp)) {
                     Text(
@@ -182,7 +182,7 @@ fun SavedInSheet(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(48.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(
                                 Brush.linearGradient(listOf(Color(0xFF4A39EA), Color(0xFF868AE1)))
                             ),
@@ -220,7 +220,7 @@ fun SavedInSheet(
                                 GlideImage(
                                     modifier = Modifier
                                         .size(48.dp)
-                                        .clip(RoundedCornerShape(4.dp)),
+                                        .clip(RoundedCornerShape(10.dp)),
                                     model = pl.images.firstOrNull()?.url,
                                     contentScale = ContentScale.Crop,
                                     failure = placeholder(R.drawable.placeholder),
@@ -274,7 +274,7 @@ private fun SavedInRow(
         if (saved) {
             Icon(Icons.Default.CheckCircle, contentDescription = "Saved", tint = SpotifyGreen, modifier = Modifier.size(26.dp))
         } else {
-            Icon(Icons.Default.Add, contentDescription = "Add", tint = Color(0xFFB3B3B3), modifier = Modifier.size(26.dp))
+            Icon(Icons.Default.Add, contentDescription = "Add", tint = Color(0xFF98989F), modifier = Modifier.size(26.dp))
         }
     }
 }

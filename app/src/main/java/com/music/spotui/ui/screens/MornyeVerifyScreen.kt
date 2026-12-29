@@ -54,18 +54,18 @@ fun MornyeVerifyScreen(navController: NavController) {
     val done = MornyeSource.isVerified(context)
     LaunchedEffect(result) { if (done && result != null) { delay(900); goHome() } }
 
-    Box(Modifier.fillMaxSize().background(Color(0xFF121212)).safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().background(Color(0xFF000000)).safeDrawingPadding()) {
         Column(
             Modifier.fillMaxSize().padding(horizontal = 28.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
-                Modifier.size(84.dp).background(if (done) Color(0xFF1ED760) else Color(0xFF2A2A2A), CircleShape),
+                Modifier.size(84.dp).background(if (done) Color(0xFFFA2D48) else Color(0xFF1C1C1E), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 if (done) Icon(Icons.Default.Check, null, tint = Color.Black, modifier = Modifier.size(44.dp))
-                else Text("FLAC", color = Color(0xFF1ED760), fontWeight = FontWeight.Black, fontSize = 18.sp)
+                else Text("FLAC", color = Color(0xFFFA2D48), fontWeight = FontWeight.Black, fontSize = 18.sp)
             }
             Spacer(Modifier.height(24.dp))
             Text("Unlock lossless", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -73,11 +73,11 @@ fun MornyeVerifyScreen(navController: NavController) {
             Text(
                 "Spotui can play and download real FLAC from Tidal and Qobuz through Mornye's community server. " +
                     "It needs a quick human check, now and then. Do it now and your first songs won't be interrupted.",
-                color = Color(0xFFB3B3B3), fontSize = 15.sp, textAlign = TextAlign.Center,
+                color = Color(0xFF98989F), fontSize = 15.sp, textAlign = TextAlign.Center,
             )
             result?.let {
                 Spacer(Modifier.height(12.dp))
-                Text(it, color = if (done) Color(0xFF1ED760) else Color(0xFFE57373), fontSize = 13.sp, textAlign = TextAlign.Center)
+                Text(it, color = if (done) Color(0xFFFA2D48) else Color(0xFFE57373), fontSize = 13.sp, textAlign = TextAlign.Center)
             }
             Spacer(Modifier.height(32.dp))
             Button(
@@ -90,7 +90,7 @@ fun MornyeVerifyScreen(navController: NavController) {
                     }.start()
                 },
                 enabled = !verifying && !done,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1ED760), contentColor = Color.Black),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFA2D48), contentColor = Color.Black),
                 shape = RoundedCornerShape(50),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
             ) {

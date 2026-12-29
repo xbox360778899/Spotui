@@ -48,11 +48,11 @@ fun ZarzVerificationHost() {
         onDismissRequest = { ZarzVerifier.deliver(null) },
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
-        Column(Modifier.fillMaxSize().background(Color(0xFF181818)).safeDrawingPadding()) {
+        Column(Modifier.fillMaxSize().background(Color(0xFF111113)).safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Unlocking lossless", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("A quick check for Tidal & Qobuz FLAC. Tap the box if it asks.", color = Color(0xFFB3B3B3), fontSize = 13.sp)
+                    Text("A quick check for Tidal & Qobuz FLAC. Tap the box if it asks.", color = Color(0xFF98989F), fontSize = 13.sp)
                 }
                 Icon(
                     Icons.Default.Close, "Skip", tint = Color.White,

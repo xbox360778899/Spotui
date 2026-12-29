@@ -130,7 +130,7 @@ fun MusicPlayerController(
             modifier = Modifier
                 .size(170.dp)
                 .align(Alignment.BottomEnd)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(12.dp))
                 .zIndex(-2f),
             painter = painterResource(id = R.drawable.logo), // Replace with a placeholder image
             contentScale = ContentScale.Crop,

@@ -46,7 +46,7 @@ fun MusicSourceScreen(navController: NavController) {
             Spacer(Modifier.height(10.dp))
             Text(
                 "Spotify keeps your library and recommendations. Choose where Spotui streams the audio.",
-                color = Color(0xFFB3B3B3), fontSize = 14.sp, textAlign = TextAlign.Center,
+                color = Color(0xFF98989F), fontSize = 14.sp, textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(32.dp))
 
@@ -78,18 +78,18 @@ fun MusicSourceScreen(navController: NavController) {
 private fun SourceCard(title: String, subtitle: String, color: Color, onClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(Color(0xFF181818), RoundedCornerShape(16.dp))
+            .background(Color(0xFF111113), RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.background(color, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 9.dp),
+            Modifier.background(color, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 9.dp),
             contentAlignment = Alignment.Center,
         ) { Text("♫", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
         Column(Modifier.weight(1f).padding(start = 14.dp)) {
             Text(title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = Color(0xFFB3B3B3), fontSize = 12.sp, lineHeight = 17.sp)
+            Text(subtitle, color = Color(0xFF98989F), fontSize = 12.sp, lineHeight = 17.sp)
         }
         Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = color)
     }

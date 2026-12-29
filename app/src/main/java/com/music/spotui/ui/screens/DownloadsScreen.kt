@@ -196,7 +196,7 @@ fun DownloadsScreen(navController: NavController) {
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(Color(0xFF1A1A20))
+                                .background(Color(0xFF111113))
                                 .clickable {
                                     CoroutineScope(Dispatchers.IO).launch {
                                         val (n, dest) = com.music.spotui.data.preferences.exportDownloads(context)
@@ -219,7 +219,7 @@ fun DownloadsScreen(navController: NavController) {
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(Color(0xFF1A1A20))
+                                .background(Color(0xFF111113))
                                 .clickable {
                                     val n = com.music.spotui.data.preferences.clearAllDownloads(context)
                                     songs = getDownloadedSongs(context)
@@ -250,7 +250,7 @@ fun DownloadsScreen(navController: NavController) {
                         GlideImage(
                             modifier = Modifier
                                 .size(48.dp)
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(RoundedCornerShape(10.dp)),
                             model = song.coverUri,
                             failure = placeholder(R.drawable.placeholder),
                             contentScale = ContentScale.Crop,
@@ -264,9 +264,9 @@ fun DownloadsScreen(navController: NavController) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(4.dp)
-                                    .clip(RoundedCornerShape(2.dp)),
+                                    .clip(RoundedCornerShape(6.dp)),
                                 color = accent,
-                                trackColor = Color(0xFF333333),
+                                trackColor = Color(0xFF2C2C2E),
                             )
                         }
                         Text(
@@ -316,7 +316,7 @@ fun DownloadsScreen(navController: NavController) {
                             GlideImage(
                                 modifier = Modifier
                                     .size(48.dp)
-                                    .clip(RoundedCornerShape(4.dp)),
+                                    .clip(RoundedCornerShape(10.dp)),
                                 model = song.coverUri,
                                 failure = placeholder(R.drawable.placeholder),
                                 contentScale = ContentScale.Crop,

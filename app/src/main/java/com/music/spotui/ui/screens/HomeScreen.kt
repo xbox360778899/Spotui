@@ -246,7 +246,7 @@ private fun HomePill(label: String, selected: Boolean = false, onClick: () -> Un
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (selected) Color(0xFF1ED760) else Color(0xFF2A2A2A))
+            .background(if (selected) Color(0xFFFA2D48) else Color(0xFF1C1C1E))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
@@ -274,7 +274,7 @@ private fun UpdateButton() {
         contentAlignment = Alignment.CenterStart,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (found != null) Color(0xFF1ED760) else Color(0xFF2A2A2A))
+            .background(if (found != null) Color(0xFFFA2D48) else Color(0xFF1C1C1E))
             .clickable {
                 if (found != null) openRelease(found.url) else scope.launch {
                     val fresh = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -316,7 +316,7 @@ private fun HomeShortcutGrid(navController: NavController, items: List<HomeItem>
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(Color(GridBackground.toArgb()))
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -385,7 +385,7 @@ private fun HomeFeedCard(item: HomeItem, onClick: () -> Unit) {
         GlideImage(
             modifier = Modifier
                 .size(150.dp)
-                .clip(if (isArtist) CircleShape else RoundedCornerShape(8.dp)),
+                .clip(if (isArtist) CircleShape else RoundedCornerShape(12.dp)),
             contentScale = ContentScale.Crop,
             model = item.imageUrl,
             loading = placeholder(R.drawable.placeholder),
@@ -403,7 +403,7 @@ private fun HomeFeedCard(item: HomeItem, onClick: () -> Unit) {
         )
         Text(
             text = subtitle,
-            color = Color(0xFFB3B3B3),
+            color = Color(0xFF98989F),
             fontSize = 11.sp,
             maxLines = 2,
             textAlign = if (isArtist) TextAlign.Center else TextAlign.Start,
@@ -531,7 +531,7 @@ fun HomePlaylistGrid(navController: NavController, albums: List<AlbumsModel>) {
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .padding(2.dp)
-                            .clip(RoundedCornerShape(5.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(Color(GridBackground.toArgb()))
                             .width(180.dp)
                             .clickable(

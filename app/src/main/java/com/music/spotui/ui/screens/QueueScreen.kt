@@ -83,7 +83,7 @@ fun QueueScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF121212))
+            .background(Color(0xFF000000))
             .statusBarsPadding()
     ) {
         Row(
@@ -220,7 +220,7 @@ private fun QueueRow(
         GlideImage(
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(4.dp)),
+                .clip(RoundedCornerShape(10.dp)),
             model = song.coverUri,
             contentScale = ContentScale.Crop,
             loading = placeholder(R.drawable.placeholder),
@@ -249,7 +249,7 @@ private fun QueueRow(
             Icon(
                 imageVector = Icons.Default.Menu,
                 contentDescription = "Reorder",
-                tint = Color(0xFFB3B3B3),
+                tint = Color(0xFF98989F),
                 modifier = Modifier
                     .size(28.dp)
                     .pointerInput(song.id) {

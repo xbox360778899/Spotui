@@ -107,7 +107,7 @@ fun SongOptionsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Color(0xFF1A1A1A),
+        containerColor = Color(0xFF111113),
     ) {
         Column(modifier = Modifier.navigationBarsPadding()) {
             Row(
@@ -119,7 +119,7 @@ fun SongOptionsSheet(
                 GlideImage(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(RoundedCornerShape(4.dp)),
+                        .clip(RoundedCornerShape(10.dp)),
                     model = song.coverUri,
                     contentScale = ContentScale.Crop,
                     contentDescription = ""
@@ -130,7 +130,7 @@ fun SongOptionsSheet(
                     Text(song.singer, color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            HorizontalDivider(color = Color(0xFF2A2A2A))
+            HorizontalDivider(color = Color(0xFF1C1C1E))
 
             SongMenuRow(Icons.Default.PlayArrow, "Play next") {
                 playerViewModel.playNext(song)
