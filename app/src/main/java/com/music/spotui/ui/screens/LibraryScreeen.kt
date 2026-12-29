@@ -298,7 +298,7 @@ fun SumUpLibraryScreen(
                     modifier = Modifier
                         .size(55.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF27856A)),
+                        .background(AppPalette),
                 ) {
                     Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
                 }
@@ -325,7 +325,7 @@ fun SumUpLibraryScreen(
                     modifier = Modifier
                         .size(55.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF3B5BA5)),
+                        .background(Color(0xFF2C2C2E)),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_library_big),
@@ -354,15 +354,15 @@ fun SumUpLibraryScreen(
             ) {
                 GlideImage(
                     modifier = Modifier
-                        .size(55.dp)
-                        .clip(RoundedCornerShape(if (entry.isPlaylist) 6.dp else 4.dp)),
+                        .size(60.dp)
+                        .clip(RoundedCornerShape(10.dp)),
                     model = entry.coverUri,
                     contentScale = ContentScale.Crop,
                     contentDescription = ""
                 )
                 Column(modifier = Modifier.padding(start = 12.dp)) {
-                    Text(text = entry.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(text = entry.subtitle, color = Color.Gray, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(text = entry.name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(text = entry.subtitle, color = Color(0xFF98989F), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -454,7 +454,7 @@ fun LibraryGridScreen(
                         .fillMaxWidth()
                         .aspectRatio(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF27856A)),
+                        .background(AppPalette),
                 ) {
                     Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
                 }
@@ -477,7 +477,7 @@ fun LibraryGridScreen(
                         .fillMaxWidth()
                         .aspectRatio(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF3B5BA5)),
+                        .background(Color(0xFF2C2C2E)),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_library_big),
@@ -502,7 +502,7 @@ fun LibraryGridScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(RoundedCornerShape(if (entry.isPlaylist) 6.dp else 4.dp)),
+                        .clip(RoundedCornerShape(12.dp)),
                     model = entry.coverUri,
                     contentScale = ContentScale.Crop,
                     contentDescription = ""

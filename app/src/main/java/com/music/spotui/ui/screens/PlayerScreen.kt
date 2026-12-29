@@ -370,7 +370,7 @@ fun PlayerScreen(navController: NavController) {
                             .sizeIn(maxWidth = 385.dp, maxHeight = 385.dp)
                             .aspectRatio(1f)
                             .padding(20.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .alpha(if (canvasUrl != null) 0f else 1f),
                         model = songCoverUri,
                         contentScale = ContentScale.Crop,
@@ -386,7 +386,7 @@ fun PlayerScreen(navController: NavController) {
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(20.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(20.dp))
                                 .alpha(if (canvasUrl != null) 0f else 1f),
                             model = queueSongs.getOrNull(page)?.coverUri ?: songCoverUri,
                             contentScale = ContentScale.Crop,
@@ -457,7 +457,7 @@ fun PlayerScreen(navController: NavController) {
                     colors = SliderDefaults.colors(
                         thumbColor = Color.White,
                         activeTrackColor = Color.White,
-                        inactiveTrackColor = Color.Gray
+                        inactiveTrackColor = Color(0xFF48484A)
                     )
                 )
 
@@ -872,9 +872,9 @@ fun PlayerFull(
             modifier = Modifier
                 // requiredSize forces an exact 64×64 square even if the parent Column
                 // constrains height — .size() alone let it get squished into an ellipse.
-                .requiredSize(64.dp)
+                .requiredSize(72.dp)
                 .clip(CircleShape)
-                .background(Color.White)
+                .background(Color(AppPalette.toArgb()))
                 .clickable {
                     if (songPlayingState) {
                         SongPlayer.pause()
@@ -905,10 +905,10 @@ fun PlayerFull(
         ) {
             Icon(
                 modifier = Modifier
-                    .size(30.dp)
+                    .size(34.dp)
 
                 ,
-                tint = Color.Black,
+                tint = Color.White,
                 painter = if (songPlayingState)
                     painterResource(id = R.drawable.ic_playing)
                 else

@@ -574,7 +574,8 @@ fun HomeAlbums(
                     ) {
 
                     GlideImage(modifier = Modifier
-                        .size(150.dp),
+                        .size(150.dp)
+                        .clip(RoundedCornerShape(14.dp)),
                         contentScale = ContentScale.Crop,
                         model = reversedAlbum[album].coverUri,
                         loading = placeholder(R.drawable.placeholder),
@@ -672,7 +673,8 @@ fun HomeArtists(
 
 
                     GlideImage(modifier = Modifier
-                        .size(150.dp),
+                        .size(150.dp)
+                        .clip(CircleShape),
                         contentScale = ContentScale.Crop,
                         model = artists[artist].coverUri,
                         loading = placeholder(R.drawable.placeholder),
@@ -710,7 +712,7 @@ fun ImageCard(
     ) {
         repeat(albums.size) { album ->
             Card(
-                shape = RoundedCornerShape(15.dp),
+                shape = RoundedCornerShape(20.dp),
                 elevation = CardDefaults.cardElevation(
                     defaultElevation = 5.dp
                 ),
