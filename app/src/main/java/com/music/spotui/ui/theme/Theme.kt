@@ -79,7 +79,9 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun SpotuiTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    // Always dark: Apple Music look stays the same on every device,
+    // even when the phone system is in light mode.
+    darkTheme: Boolean = true,
     // Dynamic color is available on Android 12+
     // Off by default so the Apple Music palette stays consistent on every device.
     dynamicColor: Boolean = false,

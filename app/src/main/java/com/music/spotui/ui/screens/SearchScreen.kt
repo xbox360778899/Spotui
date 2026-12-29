@@ -650,23 +650,25 @@ private val browseCategories: List<Triple<String, Color, String>> = listOf(
 fun BrowseAllSection(onCategoryClick: (genre: String, title: String) -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Browse all",
+            text = "Browse Categories",
             color = Color.White,
-            fontSize = 22.sp,
+            fontSize = 21.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp, 12.dp, 16.dp, 8.dp),
+            letterSpacing = (-0.4).sp,
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 10.dp),
         )
         browseCategories.chunked(2).forEach { rowItems ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp, 4.dp),
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 rowItems.forEach { (name, color, query) ->
-                    BrowseCategoryTile(name, color, query, Modifier.weight(1f)) { onCategoryClick(query, name) }
+                    BrowseCategoryTile(name, color, query, Modifier.weight(1f)) {
+                        onCategoryClick(query, name)
+                    }
                 }
-                // Keep a half-width spacer if the last row has a single tile.
                 if (rowItems.size == 1) Spacer(Modifier.weight(1f))
             }
         }
@@ -683,15 +685,13 @@ private fun BrowseCategoryTile(
     onClick: () -> Unit,
 ) {
     val context = LocalContext.current
-    // Cover of the category's top playlist, shown tilted in the corner like
-    // Spotify web's browse tiles. Empty until resolved (cached per session).
     val cover by androidx.compose.runtime.produceState(initialValue = "", key1 = query) {
         value = com.music.spotui.data.api.BrowseTileImages.coverFor(context, query)
     }
     Box(
         modifier = modifier
-            .height(96.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .height(108.dp)
+            .clip(RoundedCornerShape(14.dp))
             .background(color)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -703,12 +703,19 @@ private fun BrowseCategoryTile(
                 model = cover,
                 contentScale = ContentScale.Crop,
                 contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Box(
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .size(64.dp)
-                    .offset(x = 16.dp, y = 10.dp)
-                    .rotate(25f)
-                    .clip(RoundedCornerShape(10.dp)),
+                    .fillMaxSize()
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            colors = listOf(
+                                color.copy(alpha = 0.25f),
+                                Color.Black.copy(alpha = 0.72f),
+                            ),
+                        ),
+                    ),
             )
         }
         Text(
@@ -716,24 +723,32 @@ private fun BrowseCategoryTile(
             color = Color.White,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.3).sp,
             maxLines = 2,
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(12.dp),
         )
     }
 }
 
 @Composable
 fun SearchTopBar() {
-    Row(horizontalArrangement = Arrangement.Start,
+    Row(
+        horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 22.dp, end = 16.dp, bottom = 6.dp),
     ) {
-        Text(text = "Search", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        //Icon(imageVector = Icons.Default.Person, contentDescription = "", tint = Color.White)
+        Text(
+            text = "Search",
+            color = Color.White,
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.8).sp,
+        )
     }
-
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -744,26 +759,35 @@ fun SearchStickyBar(
     onFocusChange: (Boolean) -> Unit = {},
     onTextChange: (String) -> Unit,
 ) {
-
-    Row(verticalAlignment = Alignment.CenterVertically,
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(10.dp)
+            .background(Color(AppBackground.toArgb()).copy(alpha = 0.94f))
+            .padding(horizontal = 16.dp, vertical = 8.dp)
             .clip(RoundedCornerShape(12.dp))
-            .height(55.dp)
-            .background(Color.White)
-            .padding(10.dp, 0.dp)
-    ){
+            .height(46.dp)
+            .background(Color(0xFF1C1C1E))
+            .padding(horizontal = 12.dp),
+    ) {
         Icon(
             painterResource(id = R.drawable.ic_search_big),
-            tint = Color.Black,
-            contentDescription = "")
+            tint = Color(0xFFAEAEB2),
+            contentDescription = "Search",
+            modifier = Modifier.size(18.dp),
+        )
 
         TextField(
             enabled = true,
-            modifier = Modifier.onFocusChanged { onFocusChange(it.isFocused) },
+            modifier = Modifier
+                .weight(1f)
+                .onFocusChanged { onFocusChange(it.isFocused) },
             value = text,
-            textStyle = TextStyle.Default.copy(fontSize = 16.sp, color = Color.Black, fontWeight = FontWeight(500)),
+            textStyle = TextStyle.Default.copy(
+                fontSize = 16.sp,
+                color = Color.White,
+                fontWeight = FontWeight.Normal,
+            ),
             colors = TextFieldDefaults.colors(
                 unfocusedContainerColor = Color.Transparent,
                 disabledContainerColor = Color.Transparent,
@@ -771,19 +795,31 @@ fun SearchStickyBar(
                 disabledIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
-                cursorColor = Color.Black
-
+                cursorColor = AppPalette,
             ),
             singleLine = true,
             onValueChange = onTextChange,
             placeholder = {
                 Text(
-                     textAlign = TextAlign.Center,
-                    fontWeight = FontWeight.Bold,
-                    text = "What do you want to listen to?"
-
+                    text = "Artists, Songs, Lyrics and More",
+                    color = Color(0xFF8E8E93),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Normal,
                 )
             }
         )
+        if (text.isNotEmpty()) {
+            Icon(
+                imageVector = Icons.Default.Close,
+                tint = Color(0xFFAEAEB2),
+                contentDescription = "Clear search",
+                modifier = Modifier
+                    .size(18.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) { onTextChange("") },
+            )
+        }
     }
 }

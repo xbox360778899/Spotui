@@ -65,6 +65,9 @@ import com.music.spotui.data.entity.HomeFeedModel
 import com.music.spotui.data.entity.HomeItem
 import com.music.spotui.data.entity.HomeSection
 import com.music.spotui.ui.components.Loader
+import com.music.spotui.ui.components.AppleArtworkCard
+import com.music.spotui.ui.components.AppleLargeTitle
+import com.music.spotui.ui.components.AppleSectionHeader
 import com.music.spotui.ui.navigation.Routes
 import com.music.spotui.ui.navigation.albumRoute
 import com.music.spotui.ui.navigation.artistRoute
@@ -159,6 +162,10 @@ fun HomeFeedContent(navController: NavController, feed: HomeFeedModel) {
             .fillMaxSize()
             .background(Color(AppBackground.toArgb()))
     ) {
+        item {
+            // Apple Music "Listen Now" style large title above everything.
+            AppleLargeTitle("Listen Now")
+        }
         item {
             HomeHeaderRow(navController)
         }
@@ -349,14 +356,11 @@ private fun HomeShortcutGrid(navController: NavController, items: List<HomeItem>
 
 @Composable
 private fun HomeFeedSection(navController: NavController, section: HomeSection) {
-    Text(
-        text = section.title,
-        color = Color.White,
-        fontSize = 21.sp,
-        fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(16.dp, 20.dp, 16.dp, 4.dp),
-    )
-    LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(10.dp, 0.dp)) {
+    AppleSectionHeader(title = section.title)
+    LazyRow(
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp, 0.dp, 20.dp, 0.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         items(section.items.size) { i ->
             HomeFeedCard(section.items[i]) { onHomeItemClick(navController, section.items[i]) }
         }
@@ -372,43 +376,15 @@ private fun HomeFeedCard(item: HomeItem, onClick: () -> Unit) {
         is HomeItem.Playlist -> item.subtitle
         is HomeItem.Artist -> "Artist"
     }
-    Column(
-        horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,
-        modifier = Modifier
-            .width(150.dp)
-            .padding(6.dp)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-            ) { onClick() },
-    ) {
-        GlideImage(
-            modifier = Modifier
-                .size(150.dp)
-                .clip(if (isArtist) CircleShape else RoundedCornerShape(12.dp)),
-            contentScale = ContentScale.Crop,
-            model = item.imageUrl,
-            loading = placeholder(R.drawable.placeholder),
-            failure = placeholder(R.drawable.placeholder),
-            contentDescription = "",
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = item.name,
-            color = Color.White,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            textAlign = if (isArtist) TextAlign.Center else TextAlign.Start,
-        )
-        Text(
-            text = subtitle,
-            color = Color(0xFF98989F),
-            fontSize = 11.sp,
-            maxLines = 2,
-            textAlign = if (isArtist) TextAlign.Center else TextAlign.Start,
-        )
-    }
+    // Apple Music artwork card: bigger cover, rounder corners, same click target.
+    AppleArtworkCard(
+        imageUrl = item.imageUrl,
+        title = item.name,
+        subtitle = subtitle,
+        onClick = onClick,
+        size = 170.dp,
+        circleArtwork = isArtist,
+    )
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -793,7 +769,6 @@ fun ImageCard(
         Spacer(modifier = Modifier.height(100.dp))
     }
 }
-
 
 
 

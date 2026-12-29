@@ -118,22 +118,23 @@ fun LibraryScreen(navController: NavController) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp, 12.dp, 16.dp, 8.dp)
+                .padding(start = 16.dp, top = 20.dp, end = 16.dp, bottom = 10.dp),
         ) {
             Text(
-                text = "Your Library",
+                text = "Library",
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
-                fontSize = 22.sp,
+                fontSize = 32.sp,
+                letterSpacing = (-0.8).sp,
                 modifier = Modifier.weight(1f),
             )
             Icon(
                 imageVector = Icons.Default.Search,
                 contentDescription = "Search library",
-                tint = if (searchActive) Color(AppPalette.toArgb()) else Color.White,
+                tint = if (searchActive) AppPalette else Color(0xFFFA2D48),
                 modifier = Modifier
                     .padding(end = 14.dp)
-                    .size(22.dp)
+                    .size(23.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -144,17 +145,22 @@ fun LibraryScreen(navController: NavController) {
             )
             Box(
                 modifier = Modifier
-                    .size(34.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF2C2C2E))
+                    .background(AppPalette.copy(alpha = 0.22f))
                     .clickable { showAccount = true },
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 val avatar = (account as? Response.Success)?.data?.imageUrl.orEmpty()
                 if (avatar.isNotBlank()) {
-                    AccountAvatar(avatar, 34.dp)
+                    AccountAvatar(avatar, 36.dp)
                 } else {
-                    Icon(Icons.Default.Person, contentDescription = "Account", tint = Color.White, modifier = Modifier.size(20.dp))
+                    Icon(
+                        Icons.Default.Person,
+                        contentDescription = "Account",
+                        tint = AppPalette,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
             }
         }
