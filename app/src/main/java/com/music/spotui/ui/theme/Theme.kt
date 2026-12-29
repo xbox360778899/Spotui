@@ -18,34 +18,71 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
+// Apple Music dark scheme: pure black background, elevated/surface grays,
+// #F5F5F7 primary text and the #FA2D48 Apple Music accent.
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF2C2C2E),
+    onPrimaryContainer = Color(0xFFF5F5F7),
     secondary = PurpleGrey80,
+    onSecondary = Color.Black,
+    secondaryContainer = Color(0xFF1C1C1E),
+    onSecondaryContainer = Color(0xFFF5F5F7),
     tertiary = Pink80,
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFF1C1C1E),
+    onTertiaryContainer = Color(0xFFF5F5F7),
     background = AppBackground,
+    onBackground = Color(0xFFF5F5F7),
+    surface = Color(0xFF111113),
+    onSurface = Color(0xFFF5F5F7),
+    surfaceVariant = Color(0xFF1C1C1E),
+    onSurfaceVariant = Color(0xFFAEAEB2),
+    outline = Color(0xFF38383A),
+    outlineVariant = Color(0xFF2C2C2E),
+    error = Color(0xFFFF453A),
+    onError = Color.White,
+    errorContainer = Color(0xFF5C1A16),
+    onErrorContainer = Color.White,
+    scrim = Color.Black,
 )
 
+// Apple Music light scheme: white background, #1D1D1F text, same red accent.
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40 ,
-    background = AppBackground,
-    /* Other default colors to override
-
-    surface = Color(0xFFFFFBFE),
+    primary = Pink40,
     onPrimary = Color.White,
+    primaryContainer = Color(0xFFFEE3E8),
+    onPrimaryContainer = Color(0xFF1D1D1F),
+    secondary = PurpleGrey40,
     onSecondary = Color.White,
+    secondaryContainer = Color(0xFFF5F5F7),
+    onSecondaryContainer = Color(0xFF1D1D1F),
+    tertiary = Pink80,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiaryContainer = Color(0xFFF5F5F7),
+    onTertiaryContainer = Color(0xFF1D1D1F),
+    background = Color.White,
+    onBackground = Color(0xFF1D1D1F),
+    surface = Color.White,
+    onSurface = Color(0xFF1D1D1F),
+    surfaceVariant = Color(0xFFF5F5F7),
+    onSurfaceVariant = Color(0xFF6E6E73),
+    outline = Color(0xFFC6C6C8),
+    outlineVariant = Color(0xFFE3E3E8),
+    error = Color(0xFFD70015),
+    onError = Color.White,
+    errorContainer = Color(0xFFFFE5E3),
+    onErrorContainer = Color(0xFF1D1D1F),
+    scrim = Color.Black,
 )
 
 @Composable
 fun SpotuiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Off by default so the Apple Music palette stays consistent on every device.
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -62,7 +99,7 @@ fun SpotuiTheme(
         SideEffect {
             val window = (view.context as Activity).window
             window.statusBarColor = Color.Transparent.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }
     }
 
