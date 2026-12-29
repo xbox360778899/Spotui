@@ -2,11 +2,22 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    name: Build Debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,6 +28,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: 'gradle'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -26,7 +38,8 @@ jobs:
 
       - name: Configure Gradle and Kotlin memory for CI
         run: |
-          # Ensure file ends with a newline before appending to avoid property concatenation
+          # gradle.properties now ends with a newline in git; keep this guard
+          # so appending can never concatenate onto the last property again.
           echo "" >> gradle.properties
           cat <<EOF >> gradle.properties
           org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1024m
@@ -39,10 +52,18 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build APK (Debug)
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Spotui ${{ github.ref_name }}
+          files: app/build/outputs/apk/debug/app-debug.apk
