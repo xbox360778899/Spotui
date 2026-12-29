@@ -24,6 +24,15 @@ jobs:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
           accept-android-sdk-licenses: true
 
+      - name: Configure Gradle and Kotlin memory for CI
+        run: |
+          cat <<EOF >> gradle.properties
+          org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1024m
+          kotlin.daemon.jvmargs=-Xmx2g
+          org.gradle.workers.max=2
+          org.gradle.daemon=false
+          EOF
+
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
