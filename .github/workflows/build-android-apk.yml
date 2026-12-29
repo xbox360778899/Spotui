@@ -26,6 +26,8 @@ jobs:
 
       - name: Configure Gradle and Kotlin memory for CI
         run: |
+          # Ensure file ends with a newline before appending to avoid property concatenation
+          echo "" >> gradle.properties
           cat <<EOF >> gradle.properties
           org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1024m
           kotlin.daemon.jvmargs=-Xmx2g
